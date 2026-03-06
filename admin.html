@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ Панель — ASPARA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #141414;
+            --text-main: #ffffff;
+            --text-muted: #a1a1a1;
+            --accent: #00e676;
+            --accent-hover: #00c853;
+            --danger: #ff5252;
+            --border: #333;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, var(--bg-color) 70%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Login Screen */
+        .login-container {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00c853 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .login-container h1 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .login-container p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: #252525;
+            border: 2px solid var(--border);
+            padding: 16px 20px;
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #1a1a1a;
+        }
+
+        .btn-login {
+            background: var(--accent);
+            color: black;
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: black;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            color: var(--accent);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            width: 100%;
+            max-width: 1400px;
+            padding: 40px 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .admin-header h1 {
+            color: var(--accent);
+            font-size: 2.5rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-header {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-header:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 2px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .btn-logout:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Tabs Navigation */
+        .admin-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: 0.3s;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-main);
+        }
+
+        .nav-tab.active {
+            background: #252525;
+            color: var(--accent);
+            border-color: var(--border);
+        }
+
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Visibility */
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Order Status Badges */
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+
+        .status-shipped {
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        /* Stock Toggle */
+        .stock-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .stock-in {
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .stock-out {
+            background: rgba(255, 82, 82, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .category-header {
+            background: #252525 !important;
+            color: var(--accent) !important;
+            font-weight: 800 !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Form */
+        .admin-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        .admin-form h2 {
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            background: #252525;
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #1a1a1a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        .btn-add {
+            background: var(--accent);
+            color: black;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+        }
+
+        .btn-add:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 230, 118, 0.4);
+        }
+
+        /* Table */
+        .products-table {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .products-table h2 {
+            padding: 30px;
+            color: var(--accent);
+            font-size: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #1a1a1a;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            color: var(--text-main);
+        }
+
+        td img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-delete:hover {
+            background: var(--danger);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 82, 82, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        /* Image inputs */
+        .image-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .image-input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .image-input-row input {
+            flex: 1;
+        }
+
+        .btn-remove-image {
+            background: transparent;
+            border: 2px solid var(--danger);
+            color: var(--danger);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-remove-image:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-add-image {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+            width: fit-content;
+        }
+
+        .btn-add-image:hover {
+            background: var(--accent);
+            color: black;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th,
+            td {
+                padding: 15px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-panel {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-logo">🔐</div>
+        <h1>Админ Панель</h1>
+        <p>Введите пароль для доступа к управлению</p>
+
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <input type="password" id="adminPassword" placeholder="Введите пароль" required autofocus>
+            </div>
+            <button type="submit" class="btn-login">Войти</button>
+        </form>
+
+        <p class="error-message" id="errorMessage">❌ Неверный пароль</p>
+
+        <a href="index.html" class="btn-back">← Вернуться на сайт</a>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h1>🛠️ ASPARA Admin</h1>
+            <div class="admin-actions">
+                <button class="btn-header" onclick="renderAll()">🔄 Обновить</button>
+                <a href="shop.html" class="btn-header">🏠 На сайт</a>
+                <button class="btn-header btn-logout" onclick="logout()">🚪 Выйти</button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="admin-nav">
+            <div class="nav-tab active" onclick="switchSection('dashboard')">📊 Дашборд</div>
+            <div class="nav-tab" onclick="switchSection('products')">📦 Товары</div>
+            <div class="nav-tab" onclick="switchSection('categories')">📂 Категории</div>
+            <div class="nav-tab" onclick="switchSection('promo')">📢 Реклама</div>
+            <div class="nav-tab" onclick="switchSection('orders')">🛍️ Заказы</div>
+            <div class="nav-tab" onclick="switchSection('users')">👥 Пользователи</div>
+            <div class="nav-tab" onclick="switchSection('delivery')">🚚 Доставка</div>
+            <div class="nav-tab" onclick="switchSection('info')">ℹ️ Инфо</div>
+            <div class="nav-tab" onclick="switchSection('settings')">⚙️ Настройки</div>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="admin-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statSales">0 ₸</div>
+                    <div class="stat-label">Продажи</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statOrders">0</div>
+                    <div class="stat-label">Заказы</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statCategories">0</div>
+                    <div class="stat-label">Категории</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statUsers">0</div>
+                    <div class="stat-label">Клиенты</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statProducts">0</div>
+                    <div class="stat-label">Товары</div>
+                </div>
+            </div>
+
+            <div class="products-table">
+                <h2>🔔 Последние заказы</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Клиент</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentOrdersTable">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="productsSection" class="admin-section">
+            <!-- Add Product Form -->
+            <div class="admin-form">
+                <h2 id="formTitle">➕ Добавить новый товар</h2>
+                <input type="hidden" id="editProductId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Название товара</label>
+                        <input type="text" id="pName" placeholder="Например: Худи Black Premium">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Цена (₸)</label>
+                        <input type="number" id="pPrice" placeholder="15000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Старая цена (₸) — для скидки</label>
+                        <input type="number" id="pOldPrice" placeholder="20000">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Категория</label>
+                        <select id="pCategory"
+                            style="width: 100%; background: #252525; border: 1px solid var(--border); padding: 12px 16px; border-radius: 8px; color: white; font-family: inherit; font-size: 1rem;">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Ссылки на фото (можно добавить несколько)</label>
+                        <div class="image-inputs" id="imageInputs">
+                            <div class="image-input-row">
+                                <input type="text" class="img-input"
+                                    placeholder="https://.../image.jpg или .../video.mp4">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add-image" onclick="addImageInput()">➕ Добавить еще
+                            фото</button>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Описание товара</label>
+                        <textarea id="pDesc" placeholder="Подробное описание товара..."></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Доступные размеры</label>
+                        <div
+                            style="display: flex; gap: 15px; flex-wrap: wrap; background: #252525; padding: 15px; border-radius: 8px; border: 1px solid var(--border);">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="pSize" value="XS" style="width: auto;"> XS
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="pSize" value="S" style="width: auto;"> S
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="pSize" value="M" style="width: auto;"> M
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="pSize" value="L" style="width: auto;"> L
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="pSize" value="XL" style="width: auto;"> XL
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="pSize" value="XXL" style="width: auto;"> XXL
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-add" id="btnSubmitProduct" onclick="addProduct()">✅ Сохранить товар</button>
+                    <button class="btn-header" id="btnCancelEdit" onclick="cancelEdit()"
+                        style="display: none;">Отмена</button>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="products-table">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 30px;">
+                    <h2 style="padding: 0; margin: 0;">📦 Список товаров (<span id="productCount">0</span>)</h2>
+                    <button class="btn-header" onclick="shuffleProducts()"
+                        style="background: var(--card-bg); border-color: var(--accent); color: var(--accent);">🔀
+                        Перемешать все</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Фото</th>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Цена</th>
+                            <th>Описание</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="ordersSection" class="admin-section">
+            <div class="products-table">
+                <h2>🛍️ Все заказы (<span id="orderCount">0</span>)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Клиент</th>
+                            <th>Товары</th>
+                            <th>Сумма</th>
+                            <th>Метод</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fullOrdersTable">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categoriesSection" class="admin-section">
+            <div class="admin-form">
+                <h2>📂 Добавить категорию</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Название категории</label>
+                        <input type="text" id="catName" placeholder="Например: Худи">
+                    </div>
+                    <div class="form-group">
+                        <label>ID категории (латиница)</label>
+                        <input type="text" id="catId" placeholder="hoodie">
+                    </div>
+                </div>
+                <button class="btn-add" onclick="addCategory()">➕ Добавить категорию</button>
+            </div>
+
+            <div class="products-table">
+                <h2>Список категорий (<span id="catCount">0</span>)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoryTable">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="usersSection" class="admin-section">
+            <div class="products-table">
+                <h2>👥 Зарегистрированные пользователи (<span id="userCount">0</span>)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Имя</th>
+                            <th>Email</th>
+                            <th>Телефон</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTable">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Promo Section -->
+        <section id="promoSection" class="admin-section">
+            <div class="admin-form">
+                <h2>📢 Рекламный баннер на главной</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Этот баннер отображается в верхней части
+                    магазина.</p>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Тег (метка)</label>
+                        <input type="text" id="promoTag" placeholder="🔥 Fashion Week">
+                    </div>
+                    <div class="form-group">
+                        <label>Заголовок</label>
+                        <input type="text" id="promoTitle" placeholder="Fashion Week Taraz 2026">
+                    </div>
+                    <div class="form-group full">
+                        <label>Описание</label>
+                        <textarea id="promoDesc" placeholder="Описание рекламного объявления..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Текст кнопки</label>
+                        <input type="text" id="promoBtnText" placeholder="Подробнее →">
+                    </div>
+                    <div class="form-group">
+                        <label>Ссылка кнопки</label>
+                        <input type="text" id="promoBtnLink" placeholder="https://...">
+                    </div>
+                    <div class="form-group full">
+                        <label>🖼️ Фоновое изображение (на всю панель)</label>
+                        <input type="text" id="promoBgImage" placeholder="https://.../image.jpg">
+                        <small style="color: var(--text-muted); margin-top: 4px;">Это фото будет покрывать весь баннер
+                            как фон</small>
+                    </div>
+                    <div class="form-group full">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" id="promoVisible" style="width: auto;" checked>
+                            Показывать баннер на сайте
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn-add" onclick="savePromo()">💾 Сохранить рекламу</button>
+                    <button class="btn-header" onclick="resetPromo()">🔄 Сбросить</button>
+                </div>
+                <p id="promoMsg" style="margin-top: 15px; text-align: center; color: var(--accent);"></p>
+
+                <!-- Preview -->
+                <div style="margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px;">
+                    <h3 style="margin-bottom: 15px; color: var(--text-muted);">👁️ Предпросмотр</h3>
+                    <div id="promoPreview"
+                        style="background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 50%, #1a1a1a 100%); border: 1px solid var(--border); border-radius: 16px; padding: 25px; display: flex; align-items: center; gap: 20px;">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section id="infoSection" class="admin-section">
+            <div class="admin-form">
+                <h2 id="infoFormTitle">ℹ️ Добавить блок информации</h2>
+                <input type="hidden" id="infoEditIndex" value="-1">
+                <div class="form-group full" style="margin-bottom: 20px;">
+                    <label>Заголовок блока</label>
+                    <input type="text" id="infoTitle" placeholder="Например: 01. Общие положения">
+                </div>
+                <div class="form-group full" style="margin-bottom: 20px;">
+                    <label>Контент (текст или HTML)</label>
+                    <textarea id="infoContent" placeholder="Введите текст или пункты списка..."></textarea>
+                    <small style="color: var(--text-muted); margin-top: 4px;">Можно использовать обычный текст. Для
+                        списков используйте &lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</small>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-add" id="btnSaveInfo" onclick="saveInfoBlock()">✅ Сохранить блок</button>
+                    <button class="btn-header" id="btnCancelInfo" onclick="cancelInfoEdit()"
+                        style="display: none;">Отмена</button>
+                </div>
+                <p id="infoMsg" style="margin-top: 15px; text-align: center; color: var(--accent);"></p>
+            </div>
+
+            <div class="products-table">
+                <h2>ℹ️ Управление контентом Info (<span id="infoBlockCount">0</span>)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Заголовок</th>
+                            <th>Текст</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="infoTable">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Delivery Section -->
+        <section id="deliverySection" class="admin-section">
+            <div class="admin-form">
+                <h2>🚚 Управление текстом Доставки</h2>
+                <div class="form-group full" style="margin-bottom: 20px;">
+                    <label>1. Способы доставки (Текст или HTML)</label>
+                    <textarea id="deliveryMethods" style="min-height: 150px;"
+                        placeholder="Введите способы доставки..."></textarea>
+                </div>
+                <div class="form-group full" style="margin-bottom: 20px;">
+                    <label>2. Оплата (Текст или HTML)</label>
+                    <textarea id="deliveryPayment" style="min-height: 150px;"
+                        placeholder="Введите способы оплаты..."></textarea>
+                </div>
+                <div class="form-group full" style="margin-bottom: 20px;">
+                    <label>3. Обработка заказа (Текст или HTML)</label>
+                    <textarea id="deliveryProcessing" style="min-height: 150px;"
+                        placeholder="Введите информацию об обработке заказа..."></textarea>
+                </div>
+                <div class="form-group full" style="margin-bottom: 20px;">
+                    <label>4. Возврат и обмен (Текст или HTML)</label>
+                    <textarea id="deliveryReturns" style="min-height: 150px;"
+                        placeholder="Введите информацию о возврате..."></textarea>
+                </div>
+                <button class="btn-add" onclick="saveDeliveryInfo()">💾 Сохранить информацию о доставке</button>
+                <p id="deliveryMsg" style="margin-top: 15px; text-align: center; color: var(--accent);"></p>
+            </div>
+        </section>
+
+        <section id="settingsSection" class="admin-section">
+            <div class="admin-form" style="max-width: 500px; margin: 0 auto;">
+                <h2>⚙️ Настройки админки</h2>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Новый пароль администратора</label>
+                    <input type="password" id="newAdminPass" placeholder="Введите новый пароль">
+                </div>
+                <button class="btn-add" onclick="updateAdminPassword()">💾 Обновить пароль</button>
+            </div>
+
+            <div class="admin-form" style="max-width: 500px; margin: 0 auto;">
+                <h2>💳 Настройки оплаты</h2>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 10px;">
+                        <input type="checkbox" id="payMethodCard" style="width: auto;" checked>
+                        Принимать оплату картой
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 10px;">
+                        <input type="checkbox" id="payMethodKaspi" style="width: auto;" checked>
+                        Принимать оплату Kaspi QR
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Ссылка на Kaspi QR-код</label>
+                    <input type="text" id="kaspiQrUrl" placeholder="https://... или data:image/...">
+                    <small style="color: var(--text-muted); margin-top: 4px;">Оставьте пустым, чтобы использовать
+                        стандартный QR</small>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Номер карты получателя (для перевода)</label>
+                    <input type="text" id="receiverCard" placeholder="0000 0000 0000 0000">
+                    <small style="color: var(--text-muted); margin-top: 4px;">Этот номер будет показан клиенту при
+                        выборе оплаты картой</small>
+                </div>
+                <button class="btn-add" onclick="updatePaymentSettings()">💾 Сохранить настройки оплаты</button>
+                <p id="settingsMsg" style="margin-top: 15px; text-align: center; color: var(--accent);"></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Admin configuration
+        const DEFAULT_PASSWORD = "aspara2026";
+        const SESSION_KEY = "admin_session_aspara";
+
+        // Check session on load
+        window.onload = function () {
+            const session = sessionStorage.getItem(SESSION_KEY);
+            if (session === "authenticated") {
+                showAdminPanel();
+            }
+        };
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Priority: Local storage password > Default password
+            const storedAdminPass = localStorage.getItem("admin_password_aspara") || DEFAULT_PASSWORD;
+
+            if (password === storedAdminPass) {
+                sessionStorage.setItem(SESSION_KEY, "authenticated");
+                errorMsg.style.display = 'none';
+                showAdminPanel();
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            renderAll();
+        }
+
+        function renderAll() {
+            renderStats();
+            renderRecentOrders();
+            renderTable(); // Products
+            renderFullOrders();
+            renderUsersTable();
+            renderCategories();
+            populateCategorySelect();
+            loadPromoForm();
+            loadPaymentSettings();
+            renderInfoBlocks();
+            loadDeliveryInfo();
+        }
+
+        function logout() {
+            if (confirm('Выйти из админ-панели?')) {
+                sessionStorage.removeItem(SESSION_KEY);
+                location.reload();
+            }
+        }
+
+        // --- Tab Switching ---
+        function switchSection(sectionId) {
+            // Update tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                const text = tab.innerText.toLowerCase();
+                const matches = {
+                    'dashboard': 'дашборд',
+                    'products': 'товары',
+                    'categories': 'категории',
+                    'promo': 'реклама',
+                    'orders': 'заказы',
+                    'users': 'пользователи',
+                    'delivery': 'доставка',
+                    'info': 'инфо',
+                    'settings': 'настройки'
+                };
+                if (text.includes(matches[sectionId])) {
+                    tab.classList.add('active');
+                }
+            });
+
+            // Update sections
+            document.querySelectorAll('.admin-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId + 'Section').classList.add('active');
+
+            // Refresh data on switch
+            renderAll();
+        }
+
+        // --- Stats & Orders ---
+        function renderStats() {
+            const products = JSON.parse(localStorage.getItem("products_aspara")) || [];
+            const users = JSON.parse(localStorage.getItem("users_db_aspara")) || [];
+            const orders = JSON.parse(localStorage.getItem("orders_aspara")) || [];
+            const categories = JSON.parse(localStorage.getItem("categories_aspara")) || [];
+
+            const totalSales = orders.reduce((sum, o) => sum + o.total, 0);
+
+            document.getElementById('statSales').innerText = totalSales.toLocaleString() + ' ₸';
+            document.getElementById('statOrders').innerText = orders.length;
+            document.getElementById('statCategories').innerText = categories.length;
+            document.getElementById('statUsers').innerText = users.length;
+            document.getElementById('statProducts').innerText = products.length;
+        }
+
+        function renderRecentOrders() {
+            const orders = JSON.parse(localStorage.getItem("orders_aspara")) || [];
+            const tbody = document.getElementById('recentOrdersTable');
+            if (!tbody) return;
+
+            if (tbody) {
+                if (orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">Заказов пока нет</td></tr>';
+                } else {
+                    const recent = [...orders].reverse().slice(0, 5);
+                    tbody.innerHTML = recent.map(o => `
+                    <tr>
+                        <td>#${o.id.toString().slice(-6)}</td>
+                        <td>${o.customerName}</td>
+                        <td>${o.total.toLocaleString()} ₸</td>
+                        <td><span class="status-badge status-${o.status}">${o.status === 'pending' ? 'Ожидает' : 'Отправлен'}</span></td>
+                    </tr>
+                `).join('');
+                }
+            }
+        }
+
+        function renderFullOrders() {
+            const orders = JSON.parse(localStorage.getItem("orders_aspara")) || [];
+            const tbody = document.getElementById('fullOrdersTable');
+            if (tbody) {
+                document.getElementById('orderCount').innerText = orders.length;
+
+                if (orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:40px; color:var(--text-muted);">Список заказов пуст</td></tr>';
+                } else {
+                    tbody.innerHTML = [...orders].reverse().map(o => `
+                    <tr>
+                        <td>${new Date(o.id).toLocaleDateString()}</td>
+                        <td><strong>${o.customerName}</strong><br><small>${o.customerEmail}</small></td>
+                            <td>${o.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join('<br>')}</td>
+                        <td style="color:var(--accent); font-weight:700;">${o.total.toLocaleString()} ₸</td>
+                            <td><span style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted);">${o.paymentMethod || '—'}</span></td>
+                        <td><span class="status-badge status-${o.status}">${o.status === 'pending' ? 'Ожидает' : 'Отправлен'}</span></td>
+                        <td>
+                            ${o.status === 'pending' ? `<button class="btn-header" onclick="updateOrderStatus(${o.id}, 'shipped')" style="padding:5px 10px; font-size:0.8rem;">📦 Отправить</button>` : ''}
+                            <button class="btn-delete" onclick="deleteOrder(${o.id})" style="padding:5px 10px; font-size:0.8rem;">🗑️</button>
+                        </td>
+                    </tr>
+                `).join('');
+                }
+            }
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            let orders = JSON.parse(localStorage.getItem("orders_aspara")) || [];
+            const idx = orders.findIndex(o => o.id === orderId);
+            if (idx !== -1) {
+                orders[idx].status = newStatus;
+                localStorage.setItem("orders_aspara", JSON.stringify(orders));
+                renderAll();
+            }
+        }
+
+        function deleteOrder(orderId) {
+            if (confirm('Удалить запись о заказе?')) {
+                let orders = JSON.parse(localStorage.getItem("orders_aspara")) || [];
+                orders = orders.filter(o => o.id !== orderId);
+                localStorage.setItem("orders_aspara", JSON.stringify(orders));
+                renderAll();
+            }
+        }
+
+        // --- Products Management ---
+        // Always read products fresh from localStorage to avoid stale state
+        function getProducts() {
+            return JSON.parse(localStorage.getItem("products_aspara")) || [];
+        }
+        let products = getProducts();
+
+        function renderTable() {
+            products = getProducts(); // Always refresh from localStorage
+            const tbody = document.getElementById('productTable');
+            const countEl = document.getElementById('productCount');
+            countEl.textContent = products.length;
+
+            if (products.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><h3>Товары отсутствуют</h3></div></td></tr>';
+                return;
+            }
+
+            // Group products by category
+            const cats = getCategories();
+            const catMap = {};
+            cats.forEach(c => { catMap[c.id] = c.name; });
+
+            // Build groups
+            const groups = {};
+            const uncategorized = [];
+            products.forEach(p => {
+                const catId = p.category || '__none';
+                if (!groups[catId]) groups[catId] = [];
+                groups[catId].push(p);
+            });
+
+            let html = '';
+
+            // Helper to render a product row
+            function productRow(p) {
+                const images = p.images || [p.img];
+                const mainMedia = images[0];
+                const isVideoMedia = isVideo(mainMedia);
+                const inStock = p.inStock !== false;
+                const oldPrice = p.oldPrice ? parseInt(p.oldPrice) : null;
+                const currentPrice = parseInt(p.price);
+
+                let mediaHtml = isVideoMedia ?
+                    `<div style="width:60px; height:60px; background:#000; display:flex; align-items:center; justify-content:center; border-radius:8px; border:1px solid var(--border); font-size:1.5rem;">🎥</div>` :
+                    `<img src="${mainMedia}" alt="${p.name}">`;
+
+                let priceHtml = `<div style="color: var(--accent); font-weight: 700;">${currentPrice.toLocaleString()} ₸</div>`;
+                if (oldPrice && oldPrice > currentPrice) {
+                    priceHtml = `
+                        <div style="color: var(--accent); font-weight: 700;">${currentPrice.toLocaleString()} ₸</div>
+                        <div style="color: var(--text-muted); text-decoration: line-through; font-size: 0.8rem;">${oldPrice.toLocaleString()} ₸</div>
+                    `;
+                }
+
+                return `
+                <tr>
+                    <td>${mediaHtml}</td>
+                    <td>#${p.id}</td>
+                    <td><strong>${p.name}</strong><br><small style="color: var(--text-muted); font-size: 0.8rem;">${images.length} ${images.length === 1 ? 'файл' : 'файлов'}</small></td>
+                    <td>${priceHtml}</td>
+                    <td style="max-width: 220px; font-size: 0.8rem; color: var(--text-muted);">
+                        ${(() => {
+                        const desc = p.description || '';
+                        const short = desc.length > 80 ? desc.substring(0, 80) + '…' : desc;
+                        if (!desc) return '<span style="opacity:0.4;">Нет описания</span>';
+                        if (desc.length <= 80) return `<span>${desc}</span>`;
+                        return `
+                                <span class="desc-short-${p.id}">${short}</span>
+                                <span class="desc-full-${p.id}" style="display:none; white-space:pre-wrap;">${desc}</span>
+                                <br><button onclick="toggleDesc(${p.id})" style="margin-top:4px; background:none; border:none; color:var(--accent); font-size:0.75rem; cursor:pointer; padding:0;" id="desc-btn-${p.id}">▼ Читать</button>
+                            `;
+                    })()}
+                    </td>
+                    <td>
+                        <span class="stock-badge ${inStock ? 'stock-in' : 'stock-out'}" onclick="toggleStock(${p.id})" style="cursor:pointer;">
+                            ${inStock ? '✅ В наличии' : '❌ Нет в наличии'}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display:flex; flex-direction:column; gap:5px;">
+                            <button class="btn-header" onclick="editProduct(${p.id})" style="padding:5px 10px; font-size:0.75rem;">✏️ Редакт.</button>
+                            <button class="btn-delete" onclick="deleteProduct(${p.id})" style="padding:5px 10px; font-size:0.75rem;">🗑️ Удалить</button>
+                        </div>
+                    </td>
+                </tr>
+                `;
+            }
+
+            // Render known categories first (in order)
+            cats.forEach(cat => {
+                if (groups[cat.id] && groups[cat.id].length > 0) {
+                    html += `<tr class="category-header"><td colspan="7">📂 ${cat.name} (${groups[cat.id].length})</td></tr>`;
+                    html += groups[cat.id].map(productRow).join('');
+                }
+            });
+
+            // Render uncategorized products
+            if (groups['__none'] && groups['__none'].length > 0) {
+                html += `<tr class="category-header"><td colspan="7">📂 Без категории (${groups['__none'].length})</td></tr>`;
+                html += groups['__none'].map(productRow).join('');
+            }
+
+            tbody.innerHTML = html;
+        }
+
+        function toggleStock(id) {
+            let prods = getProducts();
+            const idx = prods.findIndex(p => p.id == id);
+            if (idx !== -1) {
+                // Toggle: if currently in stock (inStock===true or undefined), set to false; otherwise set to true
+                prods[idx].inStock = !(prods[idx].inStock !== false);
+                localStorage.setItem("products_aspara", JSON.stringify(prods));
+                products = prods; // Keep global in sync
+                renderTable();
+            }
+        }
+
+        function toggleDesc(id) {
+            const shortEl = document.querySelector(`.desc-short-${id}`);
+            const fullEl = document.querySelector(`.desc-full-${id}`);
+            const btn = document.getElementById(`desc-btn-${id}`);
+            if (!shortEl || !fullEl || !btn) return;
+            const isExpanded = fullEl.style.display !== 'none';
+            shortEl.style.display = isExpanded ? 'inline' : 'none';
+            fullEl.style.display = isExpanded ? 'none' : 'inline';
+            btn.textContent = isExpanded ? '▼ Читать' : '▲ Свернуть';
+        }
+
+        function isVideo(url) {
+            return url.match(/\.(mp4|webm|ogg|mov)$/i);
+        }
+
+        function addImageInput(val = '') {
+            const container = document.getElementById('imageInputs');
+            const newRow = document.createElement('div');
+            newRow.className = 'image-input-row';
+            newRow.innerHTML = `
+                <input type="text" class="img-input" placeholder="https://.../image.jpg или .../video.mp4" value="${val}">
+                <button type="button" class="btn-remove-image" onclick="removeImageInput(this)">🗑️</button>
+            `;
+            container.appendChild(newRow);
+        }
+
+        function removeImageInput(btn) {
+            btn.parentElement.remove();
+        }
+
+        function addProduct() {
+            const name = document.getElementById('pName').value.trim();
+            const price = document.getElementById('pPrice').value;
+            const oldPrice = document.getElementById('pOldPrice').value;
+            const category = document.getElementById('pCategory').value;
+            const desc = document.getElementById('pDesc').value.trim();
+            const editId = document.getElementById('editProductId').value;
+
+            const imageInputs = document.querySelectorAll('.img-input');
+            const images = Array.from(imageInputs)
+                .map(input => input.value.trim())
+                .filter(url => url !== '');
+
+            if (!name || !price) {
+                alert("❌ Заполните название и цену товара");
+                return;
+            }
+
+            if (images.length === 0) images.push("https://via.placeholder.com/400/1a1a1a/FFF?text=No+Image");
+
+            const sizes = Array.from(document.querySelectorAll('input[name="pSize"]:checked')).map(cb => cb.value);
+
+            // Always read fresh from localStorage to preserve inStock and other fields
+            products = getProducts();
+
+            if (editId) {
+                // Update existing product
+                const idx = products.findIndex(p => p.id == editId);
+                if (idx !== -1) {
+                    // Preserve inStock - do NOT reset it
+                    const existingInStock = products[idx].inStock !== false;
+                    products[idx] = {
+                        ...products[idx],
+                        name,
+                        price: parseInt(price),
+                        oldPrice: oldPrice ? parseInt(oldPrice) : null,
+                        category,
+                        description: desc,
+                        images,
+                        img: images[0],
+                        sizes,
+                        inStock: existingInStock  // Preserved from storage
+                    };
+                    alert("✅ Товар обновлен!");
+                }
+                cancelEdit();
+            } else {
+                // Add new product
+                const newProduct = {
+                    id: Date.now(),
+                    name,
+                    price: parseInt(price),
+                    oldPrice: oldPrice ? parseInt(oldPrice) : null,
+                    category,
+                    img: images[0],
+                    description: desc || "Premium STREETWEAR quality. Limited edition run.",
+                    images: images,
+                    sizes: sizes,
+                    inStock: true  // New products are in stock by default
+                };
+                products.push(newProduct);
+                alert("✅ Товар добавлен!");
+            }
+
+            save();
+            renderTable();
+            clearProductForm();
+        }
+
+        function editProduct(id) {
+            let products = JSON.parse(localStorage.getItem("products_aspara")) || [];
+            const p = products.find(prod => prod.id == id);
+            if (!p) return;
+
+            document.getElementById('formTitle').innerText = "✏️ Редактирование товара";
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pPrice').value = p.price;
+            document.getElementById('pOldPrice').value = p.oldPrice || '';
+            document.getElementById('pCategory').value = p.category || 'all';
+            document.getElementById('pDesc').value = p.description;
+
+            // Set images
+            const container = document.getElementById('imageInputs');
+            container.innerHTML = '';
+            (p.images || [p.img]).forEach(url => addImageInput(url));
+            if (container.innerHTML === '') addImageInput();
+
+            // Handle sizes
+            document.querySelectorAll('input[name="pSize"]').forEach(cb => {
+                cb.checked = (p.sizes || []).includes(cb.value);
+            });
+
+            document.getElementById('btnSubmitProduct').innerText = "💾 Сохранить изменения";
+            document.getElementById('btnCancelEdit').style.display = 'block';
+
+            // Scroll to form
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEdit() {
+            document.getElementById('formTitle').innerText = "➕ Добавить новый товар";
+            document.getElementById('editProductId').value = '';
+            document.getElementById('btnSubmitProduct').innerText = "✅ Сохранить товар";
+            document.getElementById('btnCancelEdit').style.display = 'none';
+            clearProductForm();
+        }
+
+        function clearProductForm() {
+            document.getElementById('pName').value = '';
+            document.getElementById('pPrice').value = '';
+            document.getElementById('pOldPrice').value = '';
+            document.getElementById('pDesc').value = '';
+            document.getElementById('imageInputs').innerHTML = `
+                <div class="image-input-row">
+                    <input type="text" class="img-input" placeholder="https://.../image.jpg или .../video.mp4">
+                </div>
+            `;
+            document.querySelectorAll('input[name="pSize"]').forEach(cb => cb.checked = false);
+        }
+
+        function deleteProduct(id) {
+            products = getProducts(); // Refresh before deleting
+            const product = products.find(p => p.id == id);
+            if (!product) return;
+            if (confirm(`Удалить товар "${product.name}"?`)) {
+                products = products.filter(p => p.id != id);
+                save();
+                renderTable();
+                renderStats();
+            }
+        }
+
+        function shuffleProducts() {
+            products = getProducts(); // Refresh before shuffle
+            if (products.length <= 1) return;
+            if (confirm('Перемешать все товары? Это изменит их порядок отображения на сайте.')) {
+                // Fisher-Yates shuffle
+                for (let i = products.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [products[i], products[j]] = [products[j], products[i]];
+                }
+                save();
+                renderTable();
+                alert('✅ Порядок товаров изменен!');
+            }
+        }
+
+        function save() {
+            localStorage.setItem("products_aspara", JSON.stringify(products));
+        }
+
+        // --- Users ---
+        function renderUsersTable() {
+            const users = JSON.parse(localStorage.getItem("users_db_aspara")) || [];
+            const tbody = document.getElementById('userTable');
+            if (tbody) {
+                document.getElementById('userCount').textContent = users.length;
+
+                if (users.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Пользователей нет</td></tr>';
+                } else {
+                    tbody.innerHTML = users.map(u => `
+                    <tr>
+                        <td><strong>${u.name}</strong></td>
+                        <td>${u.email}</td>
+                            <td><span style="color: var(--accent);">${u.phone || '—'}</span></td>
+                            <td>
+                                <button class="btn-delete" onclick="deleteUser('${u.email}')">🗑️</button>
+                            </td>
+                    </tr>
+                `).join('');
+                }
+            }
+        }
+
+        function deleteUser(email) {
+            if (confirm(`Удалить пользователя ${email}?`)) {
+                let users = JSON.parse(localStorage.getItem("users_db_aspara")) || [];
+                users = users.filter(u => u.email !== email);
+                localStorage.setItem("users_db_aspara", JSON.stringify(users));
+                renderAll();
+            }
+        }
+
+        // --- Categories Management ---
+        const defaultCategories = [
+            { id: 'chapan', name: 'Шапаны' },
+            { id: 'scarf', name: 'Платки' },
+            { id: 'blazer', name: 'Пиджаки' },
+            { id: 'bomber', name: 'Бомберы' }
+        ];
+
+        function getCategories() {
+            let cats = JSON.parse(localStorage.getItem("categories_aspara"));
+            if (!cats || cats.length === 0) {
+                cats = defaultCategories;
+                localStorage.setItem("categories_aspara", JSON.stringify(cats));
+            }
+            return cats;
+        }
+
+        function renderCategories() {
+            const cats = getCategories();
+            document.getElementById('catCount').innerText = cats.length;
+            const tbody = document.getElementById('categoryTable');
+
+            if (cats.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">Категорий нет</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = cats.map(c => `
+                <tr>
+                    <td><code>${c.id}</code></td>
+                    <td><b>${c.name}</b></td>
+                    <td>
+                        <button class="btn-delete" onclick="deleteCategory('${c.id}')">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function populateCategorySelect() {
+            const cats = getCategories();
+            const select = document.getElementById('pCategory');
+            select.innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        function addCategory() {
+            const name = document.getElementById('catName').value.trim();
+            const id = document.getElementById('catId').value.trim().toLowerCase();
+
+            if (!name || !id) {
+                alert('Заполните название и ID категории');
+                return;
+            }
+
+            const cats = getCategories();
+            if (cats.find(c => c.id === id)) {
+                alert('Такой ID категории уже существует!');
+                return;
+            }
+
+            cats.push({ id, name });
+            localStorage.setItem("categories_aspara", JSON.stringify(cats));
+
+            document.getElementById('catName').value = '';
+            document.getElementById('catId').value = '';
+            renderCategories();
+            populateCategorySelect();
+            renderStats();
+            alert('Категория добавлена!');
+        }
+
+        function deleteCategory(id) {
+            if (confirm('Удалить эту категорию? Товары в ней останутся, но не будут отображаться в фильтрах.')) {
+                let cats = getCategories();
+                cats = cats.filter(c => c.id !== id);
+                localStorage.setItem("categories_aspara", JSON.stringify(cats));
+                renderCategories();
+                populateCategorySelect();
+                renderStats();
+            }
+        }
+
+        // --- Promo Management ---
+        const defaultPromo = {
+            tag: '🔥 Fashion Week',
+            title: 'Fashion Week Taraz 2026',
+            desc: 'ASPARA представляет коллекцию на Fashion Week в Таразе, Казахстан. Уникальные образы, премиальные ткани и дух казахской культуры на мировом подиуме.',
+            btnText: 'Подробнее →',
+            btnLink: 'info.html',
+            bgImage: 'https://i.ibb.co.com/y10Txx9/2026-01-05-125656.png',
+            visible: true
+        };
+
+        function getPromo() {
+            let promo = JSON.parse(localStorage.getItem('promo_aspara'));
+            if (!promo) {
+                promo = defaultPromo;
+                localStorage.setItem('promo_aspara', JSON.stringify(promo));
+            }
+            return promo;
+        }
+
+        function loadPromoForm() {
+            const promo = getPromo();
+            document.getElementById('promoTag').value = promo.tag || '';
+            document.getElementById('promoTitle').value = promo.title || '';
+            document.getElementById('promoDesc').value = promo.desc || '';
+            document.getElementById('promoBtnText').value = promo.btnText || '';
+            document.getElementById('promoBtnLink').value = promo.btnLink || '';
+            document.getElementById('promoBgImage').value = promo.bgImage || '';
+            document.getElementById('promoVisible').checked = promo.visible !== false;
+            updatePromoPreview();
+        }
+
+        function savePromo() {
+            const promo = {
+                tag: document.getElementById('promoTag').value.trim(),
+                title: document.getElementById('promoTitle').value.trim(),
+                desc: document.getElementById('promoDesc').value.trim(),
+                btnText: document.getElementById('promoBtnText').value.trim(),
+                btnLink: document.getElementById('promoBtnLink').value.trim(),
+                bgImage: document.getElementById('promoBgImage').value.trim(),
+                visible: document.getElementById('promoVisible').checked
+            };
+
+            if (!promo.title) {
+                alert('❌ Заполните заголовок рекламы');
+                return;
+            }
+
+            localStorage.setItem('promo_aspara', JSON.stringify(promo));
+            const msg = document.getElementById('promoMsg');
+            msg.style.color = 'var(--accent)';
+            msg.innerText = '✅ Реклама сохранена!';
+            setTimeout(() => { msg.innerText = ''; }, 3000);
+            updatePromoPreview();
+        }
+
+        function resetPromo() {
+            if (confirm('Сбросить рекламу к значениям по умолчанию?')) {
+                localStorage.setItem('promo_aspara', JSON.stringify(defaultPromo));
+                loadPromoForm();
+                const msg = document.getElementById('promoMsg');
+                msg.style.color = 'var(--accent)';
+                msg.innerText = '🔄 Реклама сброшена!';
+                setTimeout(() => { msg.innerText = ''; }, 3000);
+            }
+        }
+
+        function updatePromoPreview() {
+            const tag = document.getElementById('promoTag').value;
+            const title = document.getElementById('promoTitle').value;
+            const desc = document.getElementById('promoDesc').value;
+            const btnText = document.getElementById('promoBtnText').value;
+            const bgImage = document.getElementById('promoBgImage').value;
+            const visible = document.getElementById('promoVisible').checked;
+
+            const preview = document.getElementById('promoPreview');
+            if (!visible) {
+                preview.innerHTML = '<p style="color: var(--text-muted); text-align: center; width: 100%;">🚫 Баннер скрыт</p>';
+                preview.style.backgroundImage = 'none';
+                return;
+            }
+
+            if (bgImage) {
+                preview.style.backgroundImage = `linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.3) 100%), url('${bgImage}')`;
+                preview.style.backgroundSize = 'cover';
+                preview.style.backgroundPosition = 'center';
+            } else {
+                preview.style.backgroundImage = 'none';
+            }
+
+            preview.innerHTML = `
+                <div style="flex: 1; position: relative; z-index: 2;">
+                    ${tag ? `<span style="display:inline-block; background:var(--accent); color:black; padding:4px 12px; border-radius:15px; font-size:0.75rem; font-weight:700; margin-bottom:10px;">${tag}</span>` : ''}
+                    <h3 style="font-size:1.3rem; margin-bottom:8px; font-weight:800; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">${title || 'Заголовок'}</h3>
+                    <p style="color:rgba(255,255,255,0.85); font-size:0.85rem; margin-bottom:12px; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">${desc || 'Описание...'}</p>
+                    ${btnText ? `<span style="display:inline-block; background:var(--accent); color:black; padding:8px 20px; border-radius:20px; font-weight:700; font-size:0.85rem;">${btnText}</span>` : ''}
+                </div>
+            `;
+        }
+
+        // Live preview on input
+        ['promoTag', 'promoTitle', 'promoDesc', 'promoBtnText', 'promoBgImage', 'promoVisible'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', updatePromoPreview);
+        });
+
+        // --- Info Management ---
+        const defaultInfoBlocks = [
+            { title: "01. Общие положения", content: "Добро пожаловать в мир ASPARA. Используя данный сайт, вы соглашаетесь с нашими условиями обслуживания. Мы стремимся обеспечить лучший сервис и качество для нашего комьюнити. Вся представленная продукция является оригинальной разработкой бренда ASPARA, вдохновлённой культурой Казахстана." },
+            { title: "02. Заказы и Оплата", content: "<p>Мы принимаем заказы через наш онлайн-магазин 24/7. Для вашего удобства доступны следующие способы:</p><ul><li>Онлайн-оплата банковской картой</li><li>Перевод через Kaspi QR</li><li>Безопасная сделка через официальный сайт</li></ul>" },
+            { title: "03. Доставка", content: "<p>Доставка осуществляется по всему Казахстану транспортными компаниями. Мы заботимся о том, чтобы ваш заказ пришёл вовремя и в идеальном состоянии.</p><ul><li>Срок обработки заказа: 1-2 рабочих дня</li><li>Доставка по Таразу: в день заказа</li><li>Регионы Казахстана: 3-7 рабочих дней</li></ul>" }
+        ];
+
+        function getInfoBlocks() {
+            const blocks = JSON.parse(localStorage.getItem('info_blocks_aspara'));
+            return blocks || defaultInfoBlocks;
+        }
+
+        function renderInfoBlocks() {
+            const blocks = getInfoBlocks();
+            const table = document.getElementById('infoTable');
+            document.getElementById('infoBlockCount').innerText = blocks.length;
+
+            if (blocks.length === 0) {
+                table.innerHTML = '<tr><td colspan="3" class="empty-state"><div class="empty-state-icon">ℹ️</div>Блоков пока нет</td></tr>';
+                return;
+            }
+
+            table.innerHTML = blocks.map((b, index) => `
+                <tr>
+                    <td style="font-weight:700;">${b.title}</td>
+                    <td><div style="max-width:400px; white-space:normal; opacity:0.7; line-height: 1.4;">${b.content.replace(/<[^>]*>/g, '')}</div></td>
+                    <td>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn-header" style="padding:6px 12px; font-size:0.8rem;" onclick="editInfoBlock(${index})">📝</button>
+                            <button class="btn-delete" style="padding:6px 12px; font-size:0.8rem;" onclick="deleteInfoBlock(${index})">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function saveInfoBlock() {
+            const title = document.getElementById('infoTitle').value.trim();
+            const content = document.getElementById('infoContent').value.trim();
+            const editIndex = parseInt(document.getElementById('infoEditIndex').value);
+
+            if (!title || !content) return alert("Заполните заголовок и текст блока!");
+
+            const blocks = getInfoBlocks();
+            const newBlock = { title, content };
+
+            if (editIndex > -1) {
+                blocks[editIndex] = newBlock;
+            } else {
+                blocks.push(newBlock);
+            }
+
+            localStorage.setItem('info_blocks_aspara', JSON.stringify(blocks));
+            cancelInfoEdit();
+            renderInfoBlocks();
+
+            const msg = document.getElementById('infoMsg');
+            msg.innerText = "Блок сохранен! ✅";
+            setTimeout(() => msg.innerText = "", 3000);
+        }
+
+        function editInfoBlock(index) {
+            const blocks = getInfoBlocks();
+            const b = blocks[index];
+
+            document.getElementById('infoTitle').value = b.title;
+            document.getElementById('infoContent').value = b.content;
+            document.getElementById('infoEditIndex').value = index;
+
+            document.getElementById('infoFormTitle').innerText = "📝 Редактировать блок";
+            document.getElementById('btnSaveInfo').innerText = "💾 Обновить блок";
+            document.getElementById('btnCancelInfo').style.display = "block";
+        }
+
+        function cancelInfoEdit() {
+            document.getElementById('infoTitle').value = "";
+            document.getElementById('infoContent').value = "";
+            document.getElementById('infoEditIndex').value = "-1";
+
+            document.getElementById('infoFormTitle').innerText = "ℹ️ Добавить блок информации";
+            document.getElementById('btnSaveInfo').innerText = "✅ Сохранить блок";
+            document.getElementById('btnCancelInfo').style.display = "none";
+        }
+
+        function deleteInfoBlock(index) {
+            if (confirm("Удалить этот блок?")) {
+                const blocks = getInfoBlocks();
+                blocks.splice(index, 1);
+                localStorage.setItem('info_blocks_aspara', JSON.stringify(blocks));
+                renderInfoBlocks();
+            }
+        }
+
+        // --- Delivery Info Management ---
+        const defaultDeliveryInfo = {
+            methods: `<p>Мы осуществляем доставку по всему Казахстану и странам СНГ.</p>
+<ul>
+    <li><strong>Курьерская доставка по Таразу</strong> — бесплатно при заказе от 20 000 ₸. Срок: 1 день.</li>
+    <li><strong>Kambek Delivery</strong> — экспресс-доставка по крупным городам Казахстана. Срок: 2-3 дня.</li>
+    <li><strong>Казпочта</strong> — доставка в любой населенный пункт. Срок: 5-7 дней.</li>
+</ul>`,
+            payment: `<p>Вы можете оплатить заказ удобным для вас способом:</p>
+<ul>
+    <li><strong>Kaspi Gold / QR</strong> — моментальная оплата без комиссии.</li>
+    <li><strong>Банковская карта (Visa/Mastercard)</strong> — оплата на сайте.</li>
+    <li><strong>Apple Pay / Google Pay</strong> — для быстрой оплаты с мобильных устройств.</li>
+</ul>`,
+            processing: `<p>После оформления заказа наш менеджер свяжется с вами в WhatsApp или Telegram для подтверждения деталей и размера.</p>
+<p>Все заказы отправляются в день оформления или на следующий рабочий день. Вы получите трек-номер для отслеживания посылки.</p>`,
+            returns: `<p>Если товар не подошел по размеру или качеству, вы можете вернуть его в течение 14 дней с момента получения.</p>
+<p>Товар должен быть в первоначальном виде, с бирками и без следов носки.</p>`
+        };
+
+        function loadDeliveryInfo() {
+            const stored = localStorage.getItem('delivery_info_aspara');
+            const data = stored ? JSON.parse(stored) : defaultDeliveryInfo;
+
+            document.getElementById('deliveryMethods').value = data.methods;
+            document.getElementById('deliveryPayment').value = data.payment;
+            document.getElementById('deliveryProcessing').value = data.processing;
+            document.getElementById('deliveryReturns').value = data.returns;
+        }
+
+        function saveDeliveryInfo() {
+            const data = {
+                methods: document.getElementById('deliveryMethods').value.trim(),
+                payment: document.getElementById('deliveryPayment').value.trim(),
+                processing: document.getElementById('deliveryProcessing').value.trim(),
+                returns: document.getElementById('deliveryReturns').value.trim()
+            };
+
+            localStorage.setItem('delivery_info_aspara', JSON.stringify(data));
+            const msg = document.getElementById('deliveryMsg');
+            msg.innerText = "Информация о доставке сохранена! ✅";
+            setTimeout(() => msg.innerText = "", 3000);
+        }
+
+        // --- Settings ---
+        function updateAdminPassword() {
+            const newPass = document.getElementById('newAdminPass').value;
+            const msg = document.getElementById('settingsMsg');
+
+            if (newPass.length < 4) { msg.style.color = 'var(--danger)'; msg.innerText = "Пароль слишком короткий!"; return; }
+            localStorage.setItem("admin_password_aspara", newPass); msg.style.color = 'var(--accent)';
+            msg.innerText = "Пароль успешно обновлен! ✅"; document.getElementById('newAdminPass').value = '';
+        }
+
+        // --- Payment Settings ---
+        function getPaymentSettings() {
+            const defaultSettings = {
+                cardEnabled: true,
+                kaspiEnabled: true,
+                kaspiQrUrl: '',
+                receiverCard: ''
+            };
+            const stored = localStorage.getItem('payment_settings_aspara');
+            return stored ? JSON.parse(stored) : defaultSettings;
+        }
+
+        function loadPaymentSettings() {
+            const settings = getPaymentSettings();
+            document.getElementById('payMethodCard').checked = settings.cardEnabled;
+            document.getElementById('payMethodKaspi').checked = settings.kaspiEnabled;
+            document.getElementById('kaspiQrUrl').value = settings.kaspiQrUrl || '';
+            document.getElementById('receiverCard').value = settings.receiverCard || '';
+        }
+
+        function updatePaymentSettings() {
+            const settings = {
+                cardEnabled: document.getElementById('payMethodCard').checked,
+                kaspiEnabled: document.getElementById('payMethodKaspi').checked,
+                kaspiQrUrl: document.getElementById('kaspiQrUrl').value.trim(),
+                receiverCard: document.getElementById('receiverCard').value.trim()
+            };
+
+            localStorage.setItem('payment_settings_aspara', JSON.stringify(settings));
+
+            // Compatibility for old code that direct-read QR URL
+            if (settings.kaspiQrUrl) {
+                localStorage.setItem("kaspi_qr_url_aspara", settings.kaspiQrUrl);
+            } else {
+                localStorage.removeItem("kaspi_qr_url_aspara");
+            }
+
+            const msg = document.getElementById('settingsMsg');
+            msg.style.color = 'var(--accent)';
+            msg.innerText = "Настройки оплаты сохранены! ✅";
+            setTimeout(() => { msg.innerText = ''; }, 3000);
+        }
+    </script>
+
+</body>
+
+</html>

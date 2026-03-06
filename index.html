@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASPARA — Premium Streetwear Brand</title>
+    <meta name="description"
+        content="ASPARA — бренд уличной одежды из Казахстана. Премиальное качество, уникальный стиль.">
+    <meta property="og:title" content="ASPARA — Premium Streetwear">
+    <meta property="og:description" content="Одежда нового поколения. Стиль и качество.">
+    <meta property="og:image" content="https://i.ibb.co.com/mx67DqQ/2025-12-27-145149.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #141414;
+            --text-main: #ffffff;
+            --text-muted: #a1a1a1;
+            --accent: #00e676;
+            --accent-hover: #00c853;
+            --border: #333;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            background-image: url('assets/ornament_bg.png');
+            background-repeat: repeat;
+            background-size: 600px;
+            background-blend-mode: soft-light;
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(0, 230, 118, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 60px rgba(0, 230, 118, 0.8);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(5, 5, 5, 0.9) 0%, transparent 100%);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-logo {
+            height: 60px;
+            transition: transform 0.3s;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(ellipse at center top, #1a1a1a 0%, var(--bg-color) 60%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 230, 118, 0.03) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-logo {
+            font-size: 6rem;
+            font-weight: 800;
+            letter-spacing: 20px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+            background: linear-gradient(135deg, var(--accent) 0%, #ffffff 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(0, 230, 118, 0.5);
+            filter: drop-shadow(0 0 30px rgba(0, 230, 118, 0.3));
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        /* Big CTA Button */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            padding: 25px 60px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 1s ease-out 0.8s backwards, pulse 2s ease-in-out infinite 1.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.08) translateY(-5px);
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-button svg {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 230, 118, 0.1);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 40px;
+            background: linear-gradient(to bottom, transparent, rgba(20, 20, 20, 0.5));
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-logo {
+                height: 40px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .hero-logo {
+                font-size: 3rem;
+                letter-spacing: 9px;
+                margin-bottom: 20px;
+            }
+
+            .hero-tagline {
+                font-size: 0.85rem;
+                letter-spacing: 1.5px;
+            }
+
+            .cta-button {
+                padding: 20px 40px;
+                font-size: 1.1rem;
+            }
+
+            .info-section {
+                padding: 60px 20px;
+            }
+
+            .about-section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <img src="https://i.ibb.co.com/chMcYtXt/2026-01-06-150535.png" alt="ASPARA" class="nav-logo">
+        <div class="nav-links">
+            <a href="shop.html">Магазин</a>
+            <a href="delivery.html">Доставка</a>
+            <a href="cart.html">Корзина</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h2 class="hero-logo">ASPARA</h2>
+        <p class="hero-tagline">EST. 2026 • TARAZ, KAZAKHSTAN</p>
+        <p class="hero-subtitle">Премиальная одежда. Уникальный стиль, вдохновлённый казахской культурой и
+            современными трендами.</p>
+
+        <a href="shop.html" class="cta-button">
+            Перейти в магазин
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+    </section>
+
+    <section class="info-section">
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">✨</div>
+                <h3>Премиальное качество</h3>
+                <p>Используем только лучшие ткани и материалы для создания одежды, которая прослужит долго.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🎨</div>
+                <h3>Уникальный дизайн</h3>
+                <p>Каждая вещь — это сочетание традиций Казахстана и современного уличного стиля.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🚀</div>
+                <h3>Быстрая доставка</h3>
+                <p>Доставляем по всему Казахстану. Экспресс-доставка по Таразу в тот же день.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-content">
+            <h2>О бренде</h2>
+            <p>Добро пожаловать в онлайн-магазин Аспара Бренд!
+                Здесь каждый найдёт уникальные изделия, которые объединяют этническую эстетику и современный стиль. Мы
+                создаём продукцию, вдохновлённую культурным наследием, чтобы ваши покупки были не только красивыми, но и
+                функциональными.
+                В нашем ассортименте представлены аксессуары, одежда, предметы интерьера и элементы декора, выполненные
+                с максимальной тщательностью и вниманием к деталям. Все изделия производятся из качественных материалов,
+                чтобы радовать вас долгие годы и сохранять свою уникальность.
+                Почему выбирают Аспара Бренд?
+                Уникальный стиль: каждый товар — это сочетание традиций и современных трендов.
+                Качество и надёжность: мы тщательно проверяем каждый продукт перед отправкой.
+                Экологичность: используем материалы, безопасные для окружающей среды.
+                Наш онлайн-магазин предлагает удобный поиск, подробное описание товаров и качественные фотографии, чтобы
+                вы могли оценить каждый продукт ещё до покупки. Мы регулярно обновляем коллекции, добавляем новинки и
+                эксклюзивные предложения, чтобы сделать ваш выбор ещё более разнообразным и интересным.
+                Для удобства наших клиентов мы обеспечиваем быструю доставку по Казахстану, а также простую систему
+                возврата и обмена. Вы всегда можете связаться с нами через онлайн-чат, соцсети или форму обратной связи,
+                и мы поможем подобрать идеальный товар под ваш стиль и предпочтения.
+                Аспара Бренд — это не просто магазин, это вдохновение и комфорт в каждом изделии. Покупая у нас, вы
+                получаете уникальные вещи, которые подчеркнут вашу индивидуальность, станут отличным подарком и будут
+                радовать каждый день.
+                Присоединяйтесь к нашему онлайн-магазину, открывайте новые коллекции и находите изделия, которые создают
+                атмосферу уюта, стиля и гармонии в вашем доме и гардеробе. Аспара Бренд — качество, уникальность и
+                забота о деталях в каждой покупке.</p>
+            <p>Наша миссия — создавать одежду, которая позволяет выражать свою индивидуальность и гордиться своими
+                корнями.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="shop.html">Магазин</a>
+            <a href="delivery.html">Доставка и оплата</a>
+            <a href="cart.html">Корзина</a>
+        </div>
+        <p>© 2026 ASPARA Brand. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доставка и Оплата — ASPARA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Mobile-first Header Overrides */
+        @media (max-width: 600px) {
+            header {
+                padding: 10px 15px !important;
+            }
+
+            .header-top {
+                gap: 10px !important;
+            }
+
+            .header-logo {
+                height: 50px !important;
+            }
+
+            .header-branding-text p {
+                font-size: 0.7rem !important;
+            }
+
+            .btn-header {
+                display: none !important;
+                /* Managed by bottom nav */
+            }
+        }
+
+        :root {
+            --bg-color: #050505;
+            --card-bg: #141414;
+            --text-main: #ffffff;
+            --text-muted: #a1a1a1;
+            --accent: #00e676;
+            --border: #333;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header (Reusable) */
+        header {
+            background-color: rgba(5, 5, 5, 0.95);
+            padding: 15px 30px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .header-branding-text {
+            text-align: center;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .header-branding-text p:first-child {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .header-branding-text p:last-child {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-logo {
+            height: 100px;
+        }
+
+        .btn-header {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-header:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Content */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 25px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* --- Bottom Navigation --- */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #111;
+            border-top: 1px solid var(--border);
+            z-index: 1000;
+            padding: 10px 0;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 600;
+            gap: 4px;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 600px) {
+            .bottom-nav {
+                display: flex;
+            }
+
+            body {
+                padding-bottom: 70px;
+                /* Space for bottom nav */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-branding-text">
+            <p>EST. 2026</p>
+            <p>Premium Streetwear • Style • Quality</p>
+        </div>
+        <div class="header-top">
+            <a href="shop.html">
+                <img src="https://i.ibb.co.com/chMcYtXt/2026-01-06-150535.png" alt="ASPARA Logo" class="header-logo">
+            </a>
+            <div style="display:flex; gap:10px;">
+                <a href="shop.html" class="btn-header">Каталог</a>
+                <a href="cart.html" class="btn-header">Корзина</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h1>Информация для Клиентов</h1>
+
+        <div class="info-grid">
+            <section id="deliveryMethodsSection">
+                <h2>🚚 Способы доставки</h2>
+                <div class="content">
+                    <p>Мы осуществляем доставку по всему Казахстану и странам СНГ.</p>
+                    <ul>
+                        <li><strong>Курьерская доставка по Таразу</strong> — бесплатно при заказе от 20 000 ₸. Срок: 1
+                            день.
+                        </li>
+                        <li><strong>Kambek Delivery</strong> — экспресс-доставка по крупным городам Казахстана. Срок:
+                            2-3
+                            дня.</li>
+                        <li><strong>Казпочта</strong> — доставка в любой населенный пункт. Срок: 5-7 дней.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="deliveryPaymentSection">
+                <h2>💳 Оплата</h2>
+                <div class="content">
+                    <p>Вы можете оплатить заказ удобным для вас способом:</p>
+                    <ul>
+                        <li><strong>Kaspi Gold / QR</strong> — моментальная оплата без комиссии.</li>
+                        <li><strong>Банковская карта (Visa/Mastercard)</strong> — оплата на сайте.</li>
+                        <li><strong>Apple Pay / Google Pay</strong> — для быстрой оплаты с мобильных устройств.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <section id="deliveryProcessingSection">
+            <h2>📦 Обработка заказа</h2>
+            <div class="content">
+                <p>После оформления заказа наш менеджер свяжется с вами в WhatsApp или Telegram для подтверждения
+                    деталей и
+                    размера.</p>
+                <p>Все заказы отправляются в день оформления или на следующий рабочий день. Вы получите трек-номер для
+                    отслеживания посылки.</p>
+            </div>
+        </section>
+
+        <section id="deliveryReturnsSection">
+            <h2>↩️ Возврат и обмен</h2>
+            <div class="content">
+                <p>Если товар не подошел по размеру или качеству, вы можете вернуть его в течение 14 дней с момента
+                    получения.</p>
+                <p>Товар должен быть в первоначальном виде, с бирками и без следов носки.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            Главная
+        </a>
+        <a href="shop.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            Каталог
+        </a>
+        <a href="cart.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Корзина
+        </a>
+        <a href="shop.html?auth=login" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Аккаунт
+        </a>
+    </nav>
+
+    <script>
+        function loadDeliveryContent() {
+            const stored = localStorage.getItem('delivery_info_aspara');
+            if (!stored) return;
+
+            const data = JSON.parse(stored);
+
+            if (data.methods) document.querySelector('#deliveryMethodsSection .content').innerHTML = data.methods;
+            if (data.payment) document.querySelector('#deliveryPaymentSection .content').innerHTML = data.payment;
+            if (data.processing) document.querySelector('#deliveryProcessingSection .content').innerHTML = data.processing;
+            if (data.returns) document.querySelector('#deliveryReturnsSection .content').innerHTML = data.returns;
+        }
+
+        window.onload = loadDeliveryContent;
+    </script>
+</body>
+
+</html>

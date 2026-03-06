@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация — ASPARA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-muted: #888;
+            --accent: #00e676;
+            --border: #222;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header --- */
+        header {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 40px;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Content Layout --- */
+        .page-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .info-header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .info-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .info-header p {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .content-block {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: border-color 0.3s;
+        }
+
+        .content-block:hover {
+            border-color: var(--accent);
+        }
+
+        .content-block h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-block h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .content-block p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .content-block ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .content-block li {
+            position: relative;
+            padding-left: 25px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .content-block li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- CTA Footer --- */
+        .info-footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-action {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .btn-action:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 230, 118, 0.2);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #444;
+            font-size: 0.85rem;
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .info-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .content-block {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">
+            <img src="https://i.ibb.co.com/chMcYtXt/2026-01-06-150535.png" alt="ASPARA" class="logo">
+        </a>
+        <div class="nav-links">
+            <a href="shop.html">Магазин</a>
+            <a href="index.html">Главная</a>
+            <a href="cart.html">Корзина</a>
+        </div>
+    </header>
+
+    <div class="page-container" id="infoContentContainer">
+        <!-- Content loaded from JS -->
+    </div>
+
+    <script>
+        const defaultInfoBlocks = [
+            { title: "01. Общие положения", content: "Добро пожаловать в мир ASPARA. Используя данный сайт, вы соглашаетесь с нашими условиями обслуживания. Мы стремимся обеспечить лучший сервис и качество для нашего комьюнити. Вся представленная продукция является оригинальной разработкой бренда ASPARA, вдохновлённой культурой Казахстана." },
+            { title: "02. Заказы и Оплата", content: "<p>Мы принимаем заказы через наш онлайн-магазин 24/7. Для вашего удобства доступны следующие способы:</p><ul><li>Онлайн-оплата банковской картой</li><li>Перевод через Kaspi QR</li><li>Безопасная сделка через официальный сайт</li></ul>" },
+            { title: "03. Доставка", content: "<p>Доставка осуществляется по всему Казахстану транспортными компаниями. Мы заботимся о том, чтобы ваш заказ пришёл вовремя и в идеальном состоянии.</p><ul><li>Срок обработки заказа: 1-2 рабочих дня</li><li>Доставка по Таразу: в день заказа</li><li>Регионы Казахстана: 3-7 рабочих дней</li></ul>" }
+        ];
+
+        function loadInfo() {
+            const container = document.getElementById('infoContentContainer');
+            const blocks = JSON.parse(localStorage.getItem('info_blocks_aspara')) || defaultInfoBlocks;
+
+            let html = `
+                <div class="info-header">
+                    <p>ASPARA Legal & Info</p>
+                    <h1>Условия и Правила</h1>
+                </div>
+            `;
+
+            html += blocks.map(b => `
+                <section class="content-block">
+                    <h2>${b.title}</h2>
+                    <div>${b.content}</div>
+                </section>
+            `).join('');
+
+            html += `
+                <div class="info-footer">
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Есть вопросы? Мы всегда на связи.</p>
+                    <a href="shop.html" class="btn-action">Вернуться к покупкам</a>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        window.onload = loadInfo;
+    </script>
+
+    <footer>
+        <p>© 2026 ASPARA PREMIUM STREETWEAR. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+
+</html>
